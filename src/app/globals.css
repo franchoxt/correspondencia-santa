@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-serif: Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-hand: "Segoe Print", "Bradley Hand", "Brush Script MT", "Apple Chancery", cursive;
+}
+
+body {
+  background-color: #070a14;
+  color: #e2e8f0;
+}
+
+.cyber-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(34, 211, 238, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(34, 211, 238, 0.06) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.neon-text-cyan {
+  text-shadow: 0 0 12px rgba(34, 211, 238, 0.55), 0 0 28px rgba(34, 211, 238, 0.25);
+}
+
+.neon-text-magenta {
+  text-shadow: 0 0 12px rgba(232, 121, 249, 0.55), 0 0 24px rgba(232, 121, 249, 0.25);
+}
+
+.airmail-border {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    #f43f5e 0px,
+    #f43f5e 12px,
+    #0f172a 12px,
+    #0f172a 20px,
+    #22d3ee 20px,
+    #22d3ee 32px,
+    #0f172a 32px,
+    #0f172a 40px
+  );
+}
+
+.postcard-stamp-frame {
+  padding: 10px;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    #f43f5e 0px,
+    #f43f5e 10px,
+    #0b1120 10px,
+    #0b1120 18px,
+    #22d3ee 18px,
+    #22d3ee 28px,
+    #0b1120 28px,
+    #0b1120 36px,
+    #34d399 36px,
+    #34d399 46px,
+    #0b1120 46px,
+    #0b1120 54px
+  );
+}
+
+.stamp-perforated {
+  background-image: radial-gradient(circle at 0 50%, transparent 3px, #111a2e 3.5px),
+    radial-gradient(circle at 100% 50%, transparent 3px, #111a2e 3.5px);
+  background-size: 100% 10px;
+}
+
+@keyframes snowfall {
+  0% {
+    transform: translate3d(0, -12vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: var(--flake-opacity, 0.85);
+  }
+  90% {
+    opacity: var(--flake-opacity, 0.85);
+  }
+  100% {
+    transform: translate3d(var(--flake-drift, 24px), 110vh, 0) rotate(var(--flake-rotate, 180deg));
+    opacity: 0;
+  }
+}
+
+.snowflake {
+  position: fixed;
+  top: -10vh;
+  user-select: none;
+  will-change: transform, opacity;
+  filter: drop-shadow(0 3px 6px rgba(15, 23, 42, 0.38))
+    drop-shadow(0 0 8px rgba(186, 230, 253, 0.35));
+  animation: snowfall var(--flake-duration, 14s) linear var(--flake-delay, 0s) infinite;
+}
+
+@keyframes letterRise {
+  0% {
+    transform: translate3d(0, 34px, 0);
+    opacity: 0;
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+}
+
+.postcard-emerge {
+  animation: letterRise 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snowflake {
+    display: none;
+    animation: none;
+  }
+
+  .postcard-emerge {
+    animation: none;
+  }
+}
